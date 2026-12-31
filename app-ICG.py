@@ -29,10 +29,7 @@ max_len = shapes[1][-1] if image_first else shapes[0][-1]
 st.title("Image Caption Generator")
 st.markdown("Upload an image, and this app will generate a caption for it using a trained LSTM model.")
 
-with st.expander("Model ki jaankari (error aaye to iski photo bhejna)"):
-    st.write("Input shapes:", shapes)
-    st.write("Image pehle hai:", image_first)
-    st.write("Caption lambai:", max_len)
+
 
 uploaded_image = st.file_uploader("Choose an image", type=["jpg", "jpeg", "png"])
 
