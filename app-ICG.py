@@ -30,14 +30,22 @@ st.markdown("Upload an image, and this app will generate a caption for it using 
 uploaded_image = st.file_uploader("Choose an image", type=["jpg", "jpeg", "png"])
 
 def predict_caption(model, image_features, max_caption_length=35):
+    image_features = np.reshape(image_features, (1, 4096)).astype("float32")
+    # Model ke pehle input ka shape dekh ke order tay karo
+    first_shape = model.inputs[0].shape
+    image_first = len(first_shape) == 2 and first_shape[-1] == 4096
+
     caption = "startseq"
     for _ in range(max_caption_length):
         sequence = tokenizer.texts_to_sequences([caption])[0]
         sequence = pad_sequences([sequence], maxlen=max_caption_length)
-        yhat = model([image_features, sequence], training=False).numpy()
+        if image_first:
+            yhat = model([image_features, sequence], training=False).numpy()
+        else:
+            yhat = model([sequence, image_features], training=False).numpy()
         predicted_index = np.argmax(yhat)
         predicted_word = index_to_word.get(predicted_index)
-        
+
         if predicted_word is None or predicted_word == "endseq":
             break
         caption += " " + predicted_word
