@@ -3,4 +3,4 @@ tensorflow
 keras
 gTTS
 pillow
-numpy
+numpy<2.6
